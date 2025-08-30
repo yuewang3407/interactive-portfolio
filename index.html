@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yue Wang - Illustrator & Designer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            min-height: 100vh;
+        }
+
+        .profile-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            margin: 0 auto 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .profile-name {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .profile-title {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .profile-intro {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .contact-item a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .chat-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            height: 80vh;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            padding: 20px 30px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .chat-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .chat-subtitle {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 12px 18px;
+            border-radius: 18px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.3s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.assistant {
+            align-self: flex-start;
+            background: #f1f3f4;
+            color: #333;
+            border-bottom-left-radius: 5px;
+        }
+
+        .message.user {
+            align-self: flex-end;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+
+        .suggested-questions {
+            padding: 20px 30px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            background: rgba(248, 249, 250, 0.8);
+        }
+
+        .suggested-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .suggestion-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .suggestion-btn {
+            background: white;
+            border: 1px solid #e1e3e4;
+            border-radius: 20px;
+            padding: 8px 15px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #555;
+        }
+
+        .suggestion-btn:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .chat-input-section {
+            padding: 20px 30px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            background: white;
+        }
+
+        .input-container {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px 18px;
+            border: 2px solid #e1e3e4;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .chat-input:focus {
+            border-color: #667eea;
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .send-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 18px;
+            background: #f1f3f4;
+            border-radius: 18px;
+            border-bottom-left-radius: 5px;
+            max-width: fit-content;
+            margin-bottom: 15px;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            background: #999;
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-10px); }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 15px;
+            }
+
+            .profile-section {
+                position: static;
+                padding: 20px;
+            }
+
+            .chat-section {
+                height: 70vh;
+            }
+
+            .chat-messages {
+                padding: 15px 20px;
+            }
+
+            .chat-input-section {
+                padding: 15px 20px;
+            }
+
+            .suggestion-buttons {
+                flex-direction: column;
+            }
+
+            .suggestion-btn {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="profile-section">
+            <div class="profile-header">
+                <div class="profile-avatar">🎨</div>
+                <h1 class="profile-name">Yue Wang</h1>
+                <p class="profile-title">Illustrator & Designer</p>
+                <p class="profile-intro">Fresh graduate from Sheridan College with a passion for creating meaningful visual experiences. I'm a collaborative team player who loves learning new skills and contributing positively to creative environments.</p>
+            </div>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span>📧</span>
+                    <a href="mailto:yubunii.art@gmail.com">yubunii.art@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <span>📱</span>
+                    <span>647-838-6096</span>
+                </div>
+                <div class="contact-item">
+                    <span>💼</span>
+                    <a href="https://www.linkedin.com/in/yuewangart" target="_blank">LinkedIn Profile</a>
+                </div>
+                <div class="contact-item">
+                    <span>🌐</span>
+                    <a href="https://yubunii.carrd.co" target="_blank">Portfolio Website</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-section">
+            <div class="chat-header">
+                <h2 class="chat-title">Ask me anything!</h2>
+                <p class="chat-subtitle">I'm here to answer questions about my experience, skills, and what I can bring to your team</p>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="message assistant">
+                    Hi! I'm Yue's AI assistant. I'm here to help you learn more about her background, skills, and experience. Feel free to ask me anything about her qualifications or what makes her a great fit for creative roles!
+                </div>
+            </div>
+
+            <div class="suggested-questions">
+                <p class="suggested-title">Try asking me about:</p>
+                <div class="suggestion-buttons">
+                    <button class="suggestion-btn" onclick="askQuestion('Tell me about game development')">Game Development</button>
+                    <button class="suggestion-btn" onclick="askQuestion('What about social media design?')">Social Media Design</button>
+                    <button class="suggestion-btn" onclick="askQuestion('Content creation experience?')">Content Creation</button>
+                    <button class="suggestion-btn" onclick="askQuestion('Package design skills?')">Package Design</button>
+                    <button class="suggestion-btn" onclick="askQuestion('Ecommerce experience?')">Ecommerce</button>
+                    <button class="suggestion-btn" onclick="askQuestion('Why should we hire you?')">Why hire you?</button>
+                </div>
+            </div>
+
+            <div class="chat-input-section">
+                <div class="input-container">
+                    <input type="text" class="chat-input" id="chatInput" placeholder="Ask me about Yue's experience, skills, or goals..." onkeypress="handleKeyPress(event)">
+                    <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M2 12L22 2L13 21L11 13L2 12Z" fill="currentColor"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const sendBtn = document.getElementById('sendBtn');
+
+        // Knowledge base for responses
+        const responses = {
+            // Skills and technical abilities
+            'skills': `I have a strong foundation in both digital and traditional art tools. My technical skills include proficiency in Adobe Creative Cloud (Photoshop, Illustrator, InDesign), drawing software like Procreate and Clip Studio Paint, and design tools like Canva and Figma. I'm also well-versed in Microsoft Office and Google Suite for project management and collaboration.`,
+            
+            'experience': `I bring diverse experience from my time as a merchandise vendor and small business artist, where I've handled everything from product design to customer relations. I've also worked as a Gallery Exhibit & Engagement Assistant at Cambridge Art Galleries, creating promotional graphics and managing visitor engagement. My background in customer service has honed my communication skills and attention to detail. You can see examples of my merchandise and convention work at yubunii.carrd.co!`,
+            
+            'education': `I graduated from Sheridan College's Honours Bachelor of Illustration Program in April 2024. This program provided me with a comprehensive foundation in visual storytelling, design principles, and both traditional and digital illustration techniques.`,
+            
+            'projects': `I've worked on a variety of creative projects including designing merchandise like prints, stickers, and keychains, creating promotional graphics for social media and websites, and developing product packaging. I also have experience with photography and photo editing, as well as managing online stores on platforms like Shopify and Etsy. You can see my convention and merchandise work showcased at yubunii.carrd.co!`,
+            
+            'strengths': `My key strengths include excellent time management, strong organizational skills, creativity, and being a collaborative team player. I have proven customer service abilities and critical thinking skills. I'm particularly good at translating ideas into visual concepts and managing multiple projects simultaneously.`,
+            
+            // Updated career-focused responses
+            'roles': `I'm particularly excited about five key areas: concept art and illustration for indie game studios, graphic design and social media assets for businesses, content creation and social media management for startups, package illustration and design, and ecommerce visual design. These roles allow me to combine my illustration skills with business understanding and digital marketing knowledge.`,
+            
+            'gamedev': `I'm passionate about concept art and illustration for indie game studios! My experience with Procreate and Clip Studio Paint, combined with my illustration background, makes me well-suited for creating character designs, environment concepts, and game assets. I understand the iterative nature of game development and enjoy collaborating with creative teams to bring imaginative worlds to life.`,
+            
+            'socialmedia': `Social media design is where my skills really shine! I have hands-on experience creating promotional graphics for social media and websites, plus I understand the business side from managing my own art business. I know how to create eye-catching content that engages audiences while maintaining brand consistency across different platforms. My experience with both Adobe Creative Suite and Canva allows me to work efficiently on various types of social content.`,
+            
+            'contentcreation': `Content creation and social media management combine my creative skills with my business experience perfectly. I've managed social media for my own art business, handled inventory and customer relations, and created engaging visual content. I understand how to balance creativity with strategy, and I'm comfortable with the fast-paced nature of social media while maintaining quality and brand voice.`,
+            
+            'packaging': `Package design is an area I'm really excited about! I have direct experience creating product packaging through my merchandise business, and I understand both the aesthetic and functional requirements. I know how packaging needs to catch attention, communicate brand values, and work practically in retail environments. My illustration skills combined with my understanding of production processes make me well-equipped for this field.`,
+            
+            'ecommerce': `Ecommerce is an area where I have practical, hands-on experience! I've managed online stores on Shopify and Etsy, handled product photography and photo editing, created digital assets for online platforms, and understand the customer journey from browsing to purchase. I know what makes products sell online and how visual design impacts conversion rates.`,
+            
+            'hire': `I bring a unique combination of creative skills, business acumen, and real-world experience that's perfectly aligned with modern creative roles. My background running my own art business has taught me to be self-motivated, deadline-driven, and customer-focused. I understand both the creative process and business objectives, which helps me create work that's not just beautiful, but strategically effective.`,
+            
+            'personality': `I'm someone who thrives in collaborative environments and genuinely enjoys learning new skills. I believe in contributing positively to team dynamics and I'm always looking for ways to grow professionally. I'm punctual, organized, and approach challenges with creative problem-solving. Having run my own business, I'm also comfortable with responsibility and taking initiative.`,
+            
+            'goals': `I'm looking to grow in roles that combine creativity with business impact - whether that's helping indie games come to life, boosting a startup's social media presence, or creating packaging that makes products fly off shelves. I want to work with teams that value both artistic vision and strategic thinking, where I can contribute to meaningful projects while continuing to develop my skills.`,
+            
+            'software': `I'm proficient in the Adobe Creative Suite, especially Photoshop, Illustrator, and InDesign. I also work extensively with Procreate and Clip Studio Paint for digital illustration. For design collaboration, I use Figma and Canva. I'm comfortable with both Mac and PC environments and I'm always eager to learn new tools as they emerge in the industry. I also have experience with ecommerce platforms like Shopify and Etsy.`
+        };
+
+        function getResponse(question) {
+            const lowerQuestion = question.toLowerCase();
+            
+            // Check for specific career interest matches first
+            if (lowerQuestion.includes('game') || lowerQuestion.includes('concept art') || lowerQuestion.includes('character design') || lowerQuestion.includes('indie')) {
+                return responses.gamedev;
+            }
+            if (lowerQuestion.includes('social media') && (lowerQuestion.includes('graphic') || lowerQuestion.includes('design') || lowerQuestion.includes('asset'))) {
+                return responses.socialmedia;
+            }
+            if (lowerQuestion.includes('content creation') || lowerQuestion.includes('social media management') || lowerQuestion.includes('startup')) {
+                return responses.contentcreation;
+            }
+            if (lowerQuestion.includes('package') || lowerQuestion.includes('packaging') || lowerQuestion.includes('product design')) {
+                return responses.packaging;
+            }
+            if (lowerQuestion.includes('ecommerce') || lowerQuestion.includes('e-commerce') || lowerQuestion.includes('online store') || lowerQuestion.includes('shopify') || lowerQuestion.includes('etsy')) {
+                return responses.ecommerce;
+            }
+            
+            // Check for small business/convention/merchandise specific keywords
+            if (lowerQuestion.includes('small business') || lowerQuestion.includes('merchandise') || lowerQuestion.includes('convention') || lowerQuestion.includes('artist alley') || lowerQuestion.includes('vendor') || lowerQuestion.includes('tabling')) {
+                return `I have extensive hands-on experience running my own small business as a merchandise vendor and artist! I've been tabling at conventions since November 2023, where I create and design products like prints, stickers, and keychains, manage inventory, handle customer service, and process sales. This experience has taught me valuable skills in product development, customer relations, financial management, and marketing. You can see examples of my convention setup, merchandise designs, and business work at yubunii.carrd.co - it really showcases the breadth of my small business experience!`;
+            }
+            
+            // General keyword matches
+            if (lowerQuestion.includes('skill') || lowerQuestion.includes('adobe') || lowerQuestion.includes('software')) {
+                return responses.skills + (lowerQuestion.includes('software') ? ' ' + responses.software : '');
+            }
+            if (lowerQuestion.includes('experience') || lowerQuestion.includes('work') || lowerQuestion.includes('job')) {
+                return responses.experience;
+            }
+            if (lowerQuestion.includes('education') || lowerQuestion.includes('school') || lowerQuestion.includes('degree')) {
+                return responses.education;
+            }
+            if (lowerQuestion.includes('project') || lowerQuestion.includes('portfolio') || lowerQuestion.includes('work samples')) {
+                return responses.projects;
+            }
+            if (lowerQuestion.includes('strength') || lowerQuestion.includes('good at')) {
+                return responses.strengths;
+            }
+            if (lowerQuestion.includes('role') || lowerQuestion.includes('position') || lowerQuestion.includes('job') || lowerQuestion.includes('career')) {
+                return responses.roles;
+            }
+            if (lowerQuestion.includes('hire') || lowerQuestion.includes('choose') || lowerQuestion.includes('why')) {
+                return responses.hire;
+            }
+            if (lowerQuestion.includes('personality') || lowerQuestion.includes('person') || lowerQuestion.includes('character')) {
+                return responses.personality;
+            }
+            if (lowerQuestion.includes('goal') || lowerQuestion.includes('future') || lowerQuestion.includes('looking for')) {
+                return responses.goals;
+            }
+            if (lowerQuestion.includes('contact') || lowerQuestion.includes('reach') || lowerQuestion.includes('email')) {
+                return "You can reach Yue at yubunii.art@gmail.com or call 647-838-6096. You can also connect on LinkedIn at linkedin.com/in/yuewangart or check out her portfolio at yubunii.carrd.co";
+            }
+            if (lowerQuestion.includes('hello') || lowerQuestion.includes('hi') || lowerQuestion.includes('hey')) {
+                return "Hello! I'm excited to tell you more about Yue's background and qualifications. What would you like to know about her experience, skills, or career interests?";
+            }
+            
+            // Default response for unmatched questions
+            return "That's a great question! While I might not have specific information about that, I can tell you about Yue's skills, experience, education, projects, or career goals. Feel free to ask about specific areas like game development, social media design, content creation, packaging design, or ecommerce!";
+        }
+
+        function addMessage(content, isUser = false) {
+            const message = document.createElement('div');
+            message.className = `message ${isUser ? 'user' : 'assistant'}`;
+            message.textContent = content;
+            chatMessages.appendChild(message);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const typing = document.createElement('div');
+            typing.className = 'typing-indicator';
+            typing.innerHTML = `
+                <span>Thinking</span>
+                <div class="typing-dots">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            `;
+            chatMessages.appendChild(typing);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            return typing;
+        }
+
+        function sendMessage() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+
+            // Add user message
+            addMessage(message, true);
+            chatInput.value = '';
+            sendBtn.disabled = true;
+
+            // Show typing indicator
+            const typingIndicator = showTypingIndicator();
+
+            // Simulate response delay
+            setTimeout(() => {
+                chatMessages.removeChild(typingIndicator);
+                const response = getResponse(message);
+                addMessage(response);
+                sendBtn.disabled = false;
+            }, 1000 + Math.random() * 1000);
+        }
+
+        function askQuestion(question) {
+            chatInput.value = question;
+            sendMessage();
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        // Auto-focus input on load
+        window.addEventListener('load', () => {
+            chatInput.focus();
+        });
+    </script>
+</body>
+</html>
